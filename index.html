@@ -144,6 +144,9 @@
 
   /* ---- воздушные шарики: пять штук, летают по экрану ----------------------- */
   .balloons { position: fixed; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; contain: strict; }
+  .v-wrap { position: relative; z-index: 4; pointer-events: none; }
+  .v-wrap a, .v-wrap button, .v-wrap summary, .v-wrap .chip,
+  .v-wrap img, .v-wrap picture, .v-wrap figure { pointer-events: auto; }
   .balloon { position: absolute; left: 0; top: 0; width: var(--bw); height: var(--bh); opacity: .72;
     pointer-events: auto; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
     mix-blend-mode: multiply;
