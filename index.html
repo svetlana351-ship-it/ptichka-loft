@@ -147,7 +147,7 @@
   .v-wrap { position: relative; z-index: 4; pointer-events: none; }
   .v-wrap a, .v-wrap button, .v-wrap summary, .v-wrap .chip,
   .v-wrap img, .v-wrap picture, .v-wrap figure { pointer-events: auto; }
-  .balloon { position: absolute; left: 0; top: 0; width: var(--bw); height: var(--bh); opacity: .72;
+  .balloon { position: absolute; left: 0; top: 0; width: var(--bw); height: var(--bh); opacity: .58;
     pointer-events: auto; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
     mix-blend-mode: multiply;
     border-radius: 50% 50% 48% 48% / 56% 56% 44% 44%;
@@ -170,7 +170,7 @@
   .balloon::after { content: ""; position: absolute; left: 50%; top: calc(100% + 1px); width: 1px; height: var(--string);
     background: linear-gradient(rgb(27 36 48 / .32), rgb(27 36 48 / .04));
     border-radius: 1px; transform: translateX(-50%) rotate(7deg); transform-origin: top center; }
-  @media (max-width: 860px) { .balloon { opacity: .6; } }
+  @media (max-width: 860px) { .balloon { opacity: .46; } }
 
   /* ---- что портит праздник: строки-определения и поворот -------------------- */
   .poka { display: grid; grid-template-columns: 1.4fr .6fr; gap: var(--v-9); align-items: start; }
