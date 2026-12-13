@@ -96,13 +96,12 @@
       linear-gradient(to bottom, rgb(242 238 229 / .82) 0%, rgb(242 238 229 / .3) 10%, transparent 20%),
       linear-gradient(to top, rgb(242 238 229 / .97) 0%, rgb(242 238 229 / .88) 16%, rgb(242 238 229 / .55) 30%, rgb(242 238 229 / .12) 44%, transparent 54%),
       radial-gradient(70% 60% at 20% 32%, rgb(242 238 229 / .5) 0%, rgb(242 238 229 / .2) 46%, transparent 74%); }
-  .hero__copy { position: absolute; left: var(--v-gutter); right: var(--v-gutter); top: clamp(6.5rem, 20vh, 11rem); bottom: auto; z-index: 4; max-width: min(50rem, 52vw); pointer-events: none; }
+  .hero__copy { position: absolute; left: var(--v-gutter); right: var(--v-gutter); top: clamp(6.5rem, 20vh, 11rem); bottom: auto; z-index: 4; max-width: min(50rem, 52vw); }
   .hero__label { display: block; margin-bottom: var(--v-4); color: var(--v-accent); }
   .hero__copy .v-display { font-size: var(--v-t-3xl); line-height: 1.02; max-width: 17ch; text-wrap: balance; }
   .hero__copy .v-lede { margin-top: var(--v-5); color: var(--v-ink); max-width: 42ch; }
   /* четыре факта: не карточки, а полоса с волосяными разделителями */
   .hero__facts { position: absolute; left: var(--v-gutter); right: var(--v-gutter); bottom: clamp(6.4rem, 15vh, 9rem); z-index: 4;
-    pointer-events: none;
     display: flex; align-items: flex-start; gap: clamp(1rem, 2.4vw, 2.4rem); }
   .hero__facts li { display: grid; gap: .3rem; max-width: 14rem; font-size: var(--v-t-sm); line-height: 1.32; }
   .hero__facts li + li { padding-left: clamp(1rem, 2.4vw, 2.4rem); border-left: 1px solid var(--v-hair-strong); }
@@ -144,11 +143,9 @@
 
   /* ---- воздушные шарики: пять штук, летают по экрану ----------------------- */
   .balloons { position: fixed; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; contain: strict; }
-  .v-wrap { position: relative; z-index: 4; pointer-events: none; }
-  .v-wrap a, .v-wrap button, .v-wrap summary, .v-wrap .chip,
-  .v-wrap img, .v-wrap picture, .v-wrap figure { pointer-events: auto; }
+  .v-wrap { position: relative; z-index: 4; }
   .balloon { position: absolute; left: 0; top: 0; width: var(--bw); height: var(--bh); opacity: .58;
-    pointer-events: auto; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+    pointer-events: none; touch-action: none; user-select: none; -webkit-user-select: none;
     mix-blend-mode: multiply;
     border-radius: 50% 50% 48% 48% / 56% 56% 44% 44%;
     background:
@@ -157,6 +154,12 @@
     box-shadow: inset -7px -10px 14px rgb(0 0 0 / .14), inset 6px 7px 12px rgb(255 255 255 / .22);
     will-change: transform; }
   .balloon.is-drag { cursor: grabbing; }
+  @media (hover: hover) and (pointer: fine) {
+    .balloon { pointer-events: auto; cursor: grab; }
+    .v-wrap, .hero__copy, .hero__facts { pointer-events: none; }
+    .v-wrap a, .v-wrap button, .v-wrap summary, .v-wrap .chip,
+    .v-wrap img, .v-wrap picture, .v-wrap figure { pointer-events: auto; }
+  }
   .balloon-burst { position: absolute; width: var(--s); height: var(--s); border: 2px solid var(--bc);
     border-radius: 50%; pointer-events: none; opacity: .75; mix-blend-mode: multiply;
     transform: translate(-50%, -50%) scale(.25); animation: balloon-burst .45s ease-out forwards; }
