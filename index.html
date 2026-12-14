@@ -420,6 +420,12 @@
       --v-line-h: linear-gradient(90deg, #e9b51f 0%, #a96bd6 100%);
       --v-line-v: linear-gradient(180deg, #e9b51f 0%, #a96bd6 100%);
       --v-photo-frame: #1f3fbf;
+      --v-glow:
+        radial-gradient(50% 45% at 22% 24%, rgb(242 194 48 / .38), transparent 72%),
+        radial-gradient(42% 44% at 80% 28%, rgb(232 90 138 / .22), transparent 72%),
+        radial-gradient(52% 52% at 75% 82%, rgb(176 122 214 / .34), transparent 72%),
+        radial-gradient(40% 40% at 18% 78%, rgb(63 174 122 / .18), transparent 72%),
+        radial-gradient(40% 40% at 95% 55%, rgb(31 63 191 / .16), transparent 72%);
     }
 
     /* заголовки – синие */
@@ -442,18 +448,13 @@
     .v-page .tl__rep::before {
       content: "";
       position: absolute;
-      top: 2%;
-      right: 0;
-      width: min(34rem, 48%);
-      height: 96%;
+      top: -15%;
+      right: -6%;
+      width: min(46rem, 68%);
+      height: 132%;
       border-radius: 50%;
-      background:
-        radial-gradient(50% 45% at 22% 24%, rgb(242 194 48 / .38), transparent 72%),
-        radial-gradient(42% 44% at 80% 28%, rgb(232 90 138 / .22), transparent 72%),
-        radial-gradient(52% 52% at 75% 82%, rgb(176 122 214 / .34), transparent 72%),
-        radial-gradient(40% 40% at 18% 78%, rgb(63 174 122 / .18), transparent 72%),
-        radial-gradient(40% 40% at 95% 55%, rgb(31 63 191 / .16), transparent 72%);
-      filter: blur(28px);
+      background: var(--v-glow);
+      filter: blur(34px);
       pointer-events: none;
       z-index: 0;
     }
@@ -482,6 +483,26 @@
     .v-page .map__fig figure { padding: 6px; border-radius: 24px 8px 24px 8px; }
     .v-page .map__fig figure img { border-radius: 15px 1px 15px 1px; }
     .v-page .map__fig figure { box-shadow: none; }
+
+    /* цветной градиент уходит из-под фото вниз и вправо */
+    .v-page .photo-shell {
+      position: relative;
+      min-width: 0;
+      isolation: isolate;
+    }
+    .v-page .photo-shell::before {
+      content: "";
+      position: absolute;
+      right: -3rem;
+      bottom: -3rem;
+      width: 88%;
+      height: 68%;
+      border-radius: 50%;
+      background: var(--v-glow);
+      filter: blur(24px) saturate(1.2);
+      pointer-events: none;
+      z-index: -1;
+    }
 
     /* подбор: синяя обводка и жёлтая кнопка-шарик при наведении */
     @media (hover: hover) and (pointer: fine) {
@@ -520,6 +541,23 @@
     /* галочки в вопросах – синие, заметнее */
     .v-page .faq__item summary::after { border-color: var(--v-heading); border-right-width: 2px; border-bottom-width: 2px; }
 
+    /* «Что спрашивают»: градиент в пустом месте под текстом слева */
+    .v-page .faq { position: relative; isolation: isolate; }
+    .v-page .faq::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: min(32rem, 42%);
+      height: 66%;
+      border-radius: 50%;
+      background: var(--v-glow);
+      filter: blur(36px);
+      opacity: .9;
+      pointer-events: none;
+      z-index: -1;
+    }
+
     /* отзывы: аккуратные карточки в обводке, одной высоты */
     .v-page .reviews__list { align-items: stretch; }
     .v-page .reviews__item {
@@ -539,6 +577,7 @@
   @media (min-width: 1001px) {
     .v-page .prog__terms { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--v-5); }
     .v-page .prog__terms li { display: grid; grid-template-columns: 1fr; gap: var(--v-2); align-content: start; }
+    .v-page .tl__mins { margin-right: 50px; }
   }
 </style>
 </head>
@@ -638,10 +677,12 @@
               <p class="turn__text">У нас два пространства: игровая отдельно, банкетный зал отдельно. А свет, звук, проектор, сцена, посуда, чай-кофе и уборка уже входят в аренду.</p>
             </div>
           </div>
-          <figure class="poka__fig" data-v-reveal="up" data-v-reveal-at="0.12 0.46">
-            <img src="assets/dekor.webp" alt="Кухонная зона лофта «Птичка»: барная стойка, техника и посуда" width="900" height="1200" loading="lazy" decoding="async">
-            <figcaption>Кухня, посуда и чай-кофе – уже в аренде: не надо везти своё и мыть после.</figcaption>
-          </figure>
+          <div class="photo-shell">
+            <figure class="poka__fig" data-v-reveal="up" data-v-reveal-at="0.12 0.46">
+              <img src="assets/dekor.webp" alt="Кухонная зона лофта «Птичка»: барная стойка, техника и посуда" width="900" height="1200" loading="lazy" decoding="async">
+              <figcaption>Кухня, посуда и чай-кофе – уже в аренде: не надо везти своё и мыть после.</figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </section>
@@ -726,9 +767,11 @@
           <h2 class="v-display v-display--lg">Аренда и цены</h2>
           <p class="v-body">Цена за час, минимум 3 часа. Свет, звук, проектор, сцена, кухня, посуда и уборка уже внутри.</p>
         </div>
-        <figure class="prog__fig" data-v-reveal="left" data-v-reveal-at="0.1 0.42" data-v-tilt="4">
-          <img src="assets/deti.webp" alt="Зал лофта «Птичка»: диваны, кресло-яйцо и столики, игровая зона в глубине" width="900" height="1200" loading="lazy" decoding="async">
-        </figure>
+        <div class="photo-shell">
+          <figure class="prog__fig" data-v-reveal="left" data-v-reveal-at="0.1 0.42" data-v-tilt="4">
+            <img src="assets/deti.webp" alt="Зал лофта «Птичка»: диваны, кресло-яйцо и столики, игровая зона в глубине" width="900" height="1200" loading="lazy" decoding="async">
+          </figure>
+        </div>
         <div data-v-in data-v-stagger="80">
           <ul class="prog__rows">
             <li>
@@ -760,9 +803,11 @@
     <!-- 5 · ДОКАЗАТЕЛЬСТВО: шоу и допуслуги с ценами -->
     <section class="v-section" data-v-act="flow" data-v-drift="#f2eee5" id="shou" aria-label="Шоу и допуслуги">
       <div class="v-wrap show">
-        <figure class="show__fig" data-v-reveal="right" data-v-reveal-at="0.12 0.5">
-          <img src="assets/show.webp" alt="Банкетный зал лофта «Птичка» с шарами, столами и сценой" width="1600" height="1100" loading="lazy" decoding="async">
-        </figure>
+        <div class="photo-shell">
+          <figure class="show__fig" data-v-reveal="right" data-v-reveal-at="0.12 0.5">
+            <img src="assets/show.webp" alt="Банкетный зал лофта «Птичка» с шарами, столами и сценой" width="1600" height="1100" loading="lazy" decoding="async">
+          </figure>
+        </div>
         <div class="show__copy" data-v-in data-v-stagger="70">
           <h2 class="v-display v-display--md">Шоу и допуслуги: цены как есть</h2>
           <p class="v-body">Всё, что добавляется к аренде. Можно взять одно, можно ничего – зал, игровая и оборудование уже готовы.</p>
