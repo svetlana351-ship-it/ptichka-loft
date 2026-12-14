@@ -482,6 +482,8 @@
     .v-page .turn { border-image: var(--v-line-v) 1; }
     .v-page .tl__line { background: linear-gradient(180deg, rgb(233 181 31 / .38), rgb(169 107 214 / .38)); }
     .v-page .tl__fill { background: linear-gradient(180deg, #e9b51f 0%, #a96bd6 100%); }
+    .v-page .bar.is-scrolled { box-shadow: none; }
+    .v-page .bar.is-scrolled::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--v-line-h); pointer-events: none; }
 
     /* галочки в вопросах – синие, заметнее */
     .v-page .faq__item summary::after { border-color: var(--v-heading); border-right-width: 2px; border-bottom-width: 2px; }
