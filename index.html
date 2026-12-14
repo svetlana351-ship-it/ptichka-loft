@@ -408,6 +408,90 @@
     .map__fig figure:first-child { grid-row: auto; }
     .map__fig img { aspect-ratio: 4 / 3; object-position: 50% 0%; }
   }
+
+  /* ---- правки 14.12.2026: десктоп, телефон не меняем ----------------------- */
+  @media (min-width: 861px) {
+    .v-page {
+      --v-heading: #18329c;       /* синий чуть темнее кнопки */
+      --v-yellow: #f2c230;
+      --v-purple: #b07ad6;
+      --v-line-h: linear-gradient(90deg, #e9b51f 0%, #a96bd6 100%);
+      --v-line-v: linear-gradient(180deg, #e9b51f 0%, #a96bd6 100%);
+      --v-photo-frame: #1f3fbf;
+    }
+
+    /* заголовки – синие */
+    .v-page h1,
+    .v-page h2,
+    .v-page h3 { color: var(--v-heading); }
+
+    /* сценарий: цифры синие, между тире и цифрами 10 px */
+    .v-page .tl__mins { display: inline-flex; align-items: baseline; gap: 10px; color: var(--v-heading); }
+
+    /* фото: синяя фигурная рамка с фигурными углами */
+    .v-page .poka__fig,
+    .v-page .prog__fig,
+    .v-page .show__fig,
+    .v-page .space__fig,
+    .v-page .map__fig figure {
+      padding: 7px;
+      background: var(--v-surface);
+      border: 2px solid var(--v-photo-frame);
+      border-radius: 36px 10px 36px 10px;
+      overflow: hidden;
+      box-shadow: var(--v-e2), var(--v-edge);
+    }
+    .v-page .poka__fig img,
+    .v-page .prog__fig img,
+    .v-page .show__fig img,
+    .v-page .space__fig img,
+    .v-page .map__fig figure img { border-radius: 26px 2px 26px 2px; }
+    .v-page .poka__fig figcaption { inset: auto 7px 7px; border-radius: 0 0 22px 2px; }
+    .v-page .map__fig figure { padding: 6px; border-radius: 24px 8px 24px 8px; }
+    .v-page .map__fig figure img { border-radius: 15px 1px 15px 1px; }
+
+    /* подбор: синяя обводка и жёлтая кнопка-шарик при наведении */
+    @media (hover: hover) and (pointer: fine) {
+      .v-page .chip:hover {
+        background-color: var(--v-yellow);
+        background-image: radial-gradient(circle at 30% 22%, rgb(255 255 255 / .55) 0 10%, transparent 31%);
+        color: var(--v-ink);
+        box-shadow: inset 0 0 0 2px var(--v-accent);
+      }
+      .v-page .chip[aria-pressed="true"]:hover {
+        background-color: var(--v-accent);
+        background-image: none;
+        color: var(--v-accent-ink);
+        box-shadow: inset 0 0 0 2px var(--v-accent);
+      }
+    }
+
+    /* линии-разделители: жёлтый → фиолетовый */
+    .v-page .poka__rows li,
+    .v-page .prog__rows li,
+    .v-page .prog__terms li,
+    .v-page .show__rows li,
+    .v-page .space__facts li,
+    .v-page .reviews__item,
+    .v-page .reviews__fact,
+    .v-page .faq__item,
+    .v-page .map__facts li,
+    .v-page .quiz__summary,
+    .v-page .foot { border-image: var(--v-line-h) 1; }
+    .v-page .hero__facts li + li,
+    .v-page .turn { border-image: var(--v-line-v) 1; }
+    .v-page .tl__line { background: linear-gradient(180deg, rgb(233 181 31 / .38), rgb(169 107 214 / .38)); }
+    .v-page .tl__fill { background: linear-gradient(180deg, #e9b51f 0%, #a96bd6 100%); }
+
+    /* галочки в вопросах – синие, заметнее */
+    .v-page .faq__item summary::after { border-color: var(--v-heading); border-right-width: 2px; border-bottom-width: 2px; }
+  }
+
+  /* условия аренды: четыре столбика, подпись над текстом */
+  @media (min-width: 1001px) {
+    .v-page .prog__terms { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--v-5); }
+    .v-page .prog__terms li { display: grid; grid-template-columns: 1fr; gap: var(--v-2); align-content: start; }
+  }
 </style>
 </head>
 <body>
@@ -551,7 +635,7 @@
                 <h3>Помогаем с сервировкой и уводим детей в игровую</h3>
                 <p>Администратор встречает, показывает кухню и посуду, помогает накрыть стол. <b>Дети сразу уходят в игровую</b> – взрослые спокойно рассаживаются.</p>
               </div>
-              <p class="tl__mins" aria-hidden="true">0–30</p>
+              <p class="tl__mins" aria-hidden="true"><span>0</span><span>–</span><span>30</span></p>
             </div>
             <div data-v-cue="0.25 0.58 0.02 0.02">
               <div class="tl__body">
@@ -559,7 +643,7 @@
                 <h3>Лабиринт, батут и сухой бассейн – в отдельной комнате</h3>
                 <p>Дети играют за дверью, взрослые сидят за столом. <b>Никто никому не мешает</b>: слышно тост, а не визг. Аниматор – свой или наш, по договорённости.</p>
               </div>
-              <p class="tl__mins" aria-hidden="true">30–90</p>
+              <p class="tl__mins" aria-hidden="true"><span>30</span><span>–</span><span>90</span></p>
             </div>
             <div data-v-cue="0.58 0.83 0.02 0.02">
               <div class="tl__body">
@@ -567,7 +651,7 @@
                 <h3>Торт по вашему сигналу, шоу – если заказали</h3>
                 <p>Выносим торт, когда скажете. Шоу и проектор – по программе. <b>Пока дети смотрят – взрослые успевают за столом</b>: тост и разговор получаются.</p>
               </div>
-              <p class="tl__mins" aria-hidden="true">90–120</p>
+              <p class="tl__mins" aria-hidden="true"><span>90</span><span>–</span><span>120</span></p>
             </div>
             <div data-v-cue="0.83 1 0.02 0">
               <div class="tl__body">
@@ -575,7 +659,7 @@
                 <h3>Фото, спокойные сборы и уборка на нас</h3>
                 <p>Собираем всех на общее фото. <b>Посуду, конфетти и шарики убираем сами</b> – вам не надо ничего мыть и уносить.</p>
               </div>
-              <p class="tl__mins" aria-hidden="true">120–180</p>
+              <p class="tl__mins" aria-hidden="true"><span>120</span><span>–</span><span>180</span></p>
             </div>
           </div>
 
