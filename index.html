@@ -472,9 +472,15 @@
       overflow: hidden;
       box-shadow: var(--v-e2), var(--v-edge);
     }
-    /* фото обрезает сама рамка: так угол снимка не выглядывает за скругление */
-    .v-page .poka__fig figcaption { inset: auto 7px 7px; border-radius: 0; }
+    /* у снимка своё скругление, у рамки – своё */
+    .v-page .poka__fig img,
+    .v-page .prog__fig img,
+    .v-page .show__fig img,
+    .v-page .space__fig img,
+    .v-page .map__fig figure img { border-radius: 26px 2px 26px 2px; }
+    .v-page .poka__fig figcaption { inset: auto 7px 7px; border-radius: 0 0 22px 2px; }
     .v-page .map__fig figure { padding: 6px; border-radius: 24px 8px 24px 8px; }
+    .v-page .map__fig figure img { border-radius: 15px 1px 15px 1px; }
     .v-page .map__fig figure { box-shadow: none; }
 
     /* подбор: синяя обводка и жёлтая кнопка-шарик при наведении */
@@ -499,7 +505,6 @@
     .v-page .prog__terms li,
     .v-page .show__rows li,
     .v-page .space__facts li,
-    .v-page .reviews__fact,
     .v-page .faq__item,
     .v-page .map__facts li,
     .v-page .quiz__summary,
@@ -510,6 +515,7 @@
     .v-page .tl__fill { background: linear-gradient(180deg, #e9b51f 0%, #a96bd6 100%); }
     .v-page .bar.is-scrolled { box-shadow: none; }
     .v-page .bar.is-scrolled::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--v-line-h); pointer-events: none; }
+    .v-page .reviews__fact { border-top: 0; }
 
     /* галочки в вопросах – синие, заметнее */
     .v-page .faq__item summary::after { border-color: var(--v-heading); border-right-width: 2px; border-bottom-width: 2px; }
