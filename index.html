@@ -413,6 +413,8 @@
   @media (min-width: 861px) {
     .v-page {
       --v-heading: #18329c;       /* синий чуть темнее кнопки */
+      --v-heading-hero: #10246f;  /* главный заголовок ещё темнее */
+      --v-plum: #4a2d78;          /* тёмно-фиолетовый для меню, телефона и подзаголовка */
       --v-yellow: #f2c230;
       --v-purple: #b07ad6;
       --v-line-h: linear-gradient(90deg, #e9b51f 0%, #a96bd6 100%);
@@ -424,9 +426,38 @@
     .v-page h1,
     .v-page h2,
     .v-page h3 { color: var(--v-heading); }
+    .v-page h1 { color: var(--v-heading-hero); }
+
+    /* меню, телефон и подзаголовок первого экрана – тёмно-фиолетовые */
+    .v-page .bar__nav a,
+    .v-page .bar__tel,
+    .v-page a[href^="tel:"],
+    .v-page .hero__label,
+    .v-page .hero__copy .v-lede { color: var(--v-plum); }
+    .v-page .bar__nav a:hover { color: var(--v-heading); }
 
     /* сценарий: цифры синие, между тире и цифрами 10 px */
     .v-page .tl__mins { display: inline-flex; align-items: baseline; gap: 10px; color: var(--v-heading); }
+    .v-page .tl__rep { isolation: isolate; }
+    .v-page .tl__rep::before {
+      content: "";
+      position: absolute;
+      top: 2%;
+      right: 0;
+      width: min(34rem, 48%);
+      height: 96%;
+      border-radius: 50%;
+      background:
+        radial-gradient(50% 45% at 22% 24%, rgb(242 194 48 / .38), transparent 72%),
+        radial-gradient(42% 44% at 80% 28%, rgb(232 90 138 / .22), transparent 72%),
+        radial-gradient(52% 52% at 75% 82%, rgb(176 122 214 / .34), transparent 72%),
+        radial-gradient(40% 40% at 18% 78%, rgb(63 174 122 / .18), transparent 72%),
+        radial-gradient(40% 40% at 95% 55%, rgb(31 63 191 / .16), transparent 72%);
+      filter: blur(28px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .v-page .tl__rep > div { z-index: 1; }
 
     /* фото: синяя фигурная рамка с фигурными углами */
     .v-page .poka__fig,
@@ -441,14 +472,10 @@
       overflow: hidden;
       box-shadow: var(--v-e2), var(--v-edge);
     }
-    .v-page .poka__fig img,
-    .v-page .prog__fig img,
-    .v-page .show__fig img,
-    .v-page .space__fig img,
-    .v-page .map__fig figure img { border-radius: 26px 2px 26px 2px; }
-    .v-page .poka__fig figcaption { inset: auto 7px 7px; border-radius: 0 0 22px 2px; }
+    /* фото обрезает сама рамка: так угол снимка не выглядывает за скругление */
+    .v-page .poka__fig figcaption { inset: auto 7px 7px; border-radius: 0; }
     .v-page .map__fig figure { padding: 6px; border-radius: 24px 8px 24px 8px; }
-    .v-page .map__fig figure img { border-radius: 15px 1px 15px 1px; }
+    .v-page .map__fig figure { box-shadow: none; }
 
     /* подбор: синяя обводка и жёлтая кнопка-шарик при наведении */
     @media (hover: hover) and (pointer: fine) {
@@ -472,7 +499,6 @@
     .v-page .prog__terms li,
     .v-page .show__rows li,
     .v-page .space__facts li,
-    .v-page .reviews__item,
     .v-page .reviews__fact,
     .v-page .faq__item,
     .v-page .map__facts li,
@@ -487,6 +513,20 @@
 
     /* галочки в вопросах – синие, заметнее */
     .v-page .faq__item summary::after { border-color: var(--v-heading); border-right-width: 2px; border-bottom-width: 2px; }
+
+    /* отзывы: аккуратные карточки в обводке, одной высоты */
+    .v-page .reviews__list { align-items: stretch; }
+    .v-page .reviews__item {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      padding: var(--v-5);
+      background: var(--v-surface);
+      border: 1px solid color-mix(in oklab, var(--v-accent) 55%, transparent);
+      border-radius: 22px 8px 22px 8px;
+      border-image: none;
+    }
+    .v-page .reviews__item .reviews__meta { margin-top: auto; padding-top: var(--v-4); }
   }
 
   /* условия аренды: четыре столбика, подпись над текстом */
@@ -790,8 +830,8 @@
     <!-- 7 · ПРОСТРАНСТВО: зал, игровая и честные условия -->
     <section class="v-section" data-v-act="flow" data-v-drift="#f2eee5" id="zal" aria-label="Зал и игровая">
       <div class="v-wrap space">
-        <figure class="space__fig" data-v-reveal="up" data-v-reveal-at="0.1 0.44">
-          <img src="assets/room.webp" alt="Зал лофта «Птичка»: диваны, столики и игровая зона" width="900" height="1200" loading="lazy" decoding="async">
+        <figure class="space__fig">
+          <img src="assets/room.webp" alt="Зал лофта «Птичка»: диваны, столики и игровая зона" width="900" height="1200" loading="lazy" decoding="async" data-v-reveal="up" data-v-reveal-at="0.1 0.44">
         </figure>
         <div data-v-in data-v-stagger="70">
           <h2 class="v-display v-display--md">Зал, который можно посмотреть</h2>
