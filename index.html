@@ -579,6 +579,163 @@
     .v-page .prog__terms li { display: grid; grid-template-columns: 1fr; gap: var(--v-2); align-content: start; }
     .v-page .tl__mins { margin-right: 50px; }
   }
+
+  /* ---- телефон: те же правки, что на десктопе, с поправкой на узкий экран --- */
+  @media (max-width: 860px) {
+    .v-page {
+      --v-heading: #18329c;
+      --v-heading-hero: #10246f;
+      --v-plum: #4a2d78;
+      --v-yellow: #f2c230;
+      --v-line-h: linear-gradient(90deg, #e9b51f 0%, #a96bd6 100%);
+      --v-line-v: linear-gradient(180deg, #e9b51f 0%, #a96bd6 100%);
+      --v-photo-frame: #1f3fbf;
+      --v-glow:
+        radial-gradient(50% 45% at 22% 24%, rgb(242 194 48 / .38), transparent 72%),
+        radial-gradient(42% 44% at 80% 28%, rgb(232 90 138 / .22), transparent 72%),
+        radial-gradient(52% 52% at 75% 82%, rgb(176 122 214 / .34), transparent 72%),
+        radial-gradient(40% 40% at 18% 78%, rgb(63 174 122 / .18), transparent 72%),
+        radial-gradient(40% 40% at 95% 55%, rgb(31 63 191 / .16), transparent 72%);
+    }
+
+    .v-page h1,
+    .v-page h2,
+    .v-page h3 { color: var(--v-heading); }
+    .v-page h1 { color: var(--v-heading-hero); }
+
+    .v-page .bar__nav a,
+    .v-page .bar__tel,
+    .v-page a[href^="tel:"],
+    .v-page .hero__label,
+    .v-page .hero__copy .v-lede { color: var(--v-plum); }
+
+    /* сценарий: синие цифры, 10 px до тире и лёгкий градиент */
+    .v-page .tl__mins { display: inline-flex; align-items: baseline; gap: 10px; align-self: flex-start; color: var(--v-heading); }
+    .v-page .tl__rep { isolation: isolate; }
+    .v-page .tl__rep::before {
+      content: "";
+      position: absolute;
+      top: 4%;
+      right: -8%;
+      width: 86%;
+      height: 94%;
+      border-radius: 50%;
+      background: var(--v-glow);
+      filter: blur(28px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .v-page .tl__rep > div { z-index: 1; }
+
+    /* фото: синяя фигурная рамка, без внешней тени */
+    .v-page .poka__fig,
+    .v-page .prog__fig,
+    .v-page .show__fig,
+    .v-page .space__fig,
+    .v-page .map__fig figure {
+      padding: 6px;
+      background: var(--v-surface);
+      border: 2px solid var(--v-photo-frame);
+      border-radius: 30px 8px 30px 8px;
+      overflow: hidden;
+      box-shadow: none;
+    }
+    .v-page .poka__fig img,
+    .v-page .prog__fig img,
+    .v-page .show__fig img,
+    .v-page .space__fig img,
+    .v-page .map__fig figure img { border-radius: 22px 0 22px 0; }
+    .v-page .poka__fig figcaption { inset: auto 6px 6px; border-radius: 0 0 22px 0; }
+
+    /* градиент из-под фото вниз и вправо */
+    .v-page .photo-shell { position: relative; min-width: 0; isolation: isolate; }
+    .v-page .photo-shell::before {
+      content: "";
+      position: absolute;
+      right: -.85rem;
+      bottom: -1rem;
+      width: 90%;
+      height: 70%;
+      border-radius: 50%;
+      background: var(--v-glow);
+      filter: blur(22px) saturate(1.15);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* линии: жёлтый → фиолетовый */
+    .v-page .poka__rows li,
+    .v-page .prog__rows li,
+    .v-page .prog__terms li,
+    .v-page .show__rows li,
+    .v-page .space__facts li,
+    .v-page .faq__item,
+    .v-page .map__facts li,
+    .v-page .quiz__summary,
+    .v-page .foot { border-image: var(--v-line-h) 1; }
+    .v-page .turn { border-image: var(--v-line-v) 1; }
+    .v-page .bar.is-scrolled { box-shadow: none; }
+    .v-page .bar.is-scrolled::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: var(--v-line-h);
+      pointer-events: none;
+    }
+    .v-page .tl__bar i { background: linear-gradient(90deg, rgb(233 181 31 / .38), rgb(169 107 214 / .38)); }
+    .v-page .tl__bar i::after { background: var(--v-line-h); }
+    .v-page .reviews__fact { border-top: 0; }
+
+    /* вопросы */
+    .v-page .faq__item summary::after { border-color: var(--v-heading); border-right-width: 2px; border-bottom-width: 2px; }
+    .v-page .faq { position: relative; isolation: isolate; }
+    .v-page .faq::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 88%;
+      height: 42%;
+      border-radius: 50%;
+      background: var(--v-glow);
+      filter: blur(30px);
+      opacity: .85;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* отзывы: карточки в синей обводке, одной высоты */
+    .v-page .reviews__list { align-items: stretch; grid-auto-rows: 1fr; }
+    .v-page .reviews__item {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      padding: var(--v-5);
+      background: var(--v-surface);
+      border: 1px solid color-mix(in oklab, var(--v-accent) 55%, transparent);
+      border-radius: 22px 8px 22px 8px;
+      border-image: none;
+    }
+    .v-page .reviews__item .reviews__meta { margin-top: auto; padding-top: var(--v-4); }
+
+    @media (hover: none) and (pointer: coarse) {
+      .v-page .chip:active {
+        background-color: var(--v-yellow);
+        background-image: radial-gradient(circle at 30% 22%, rgb(255 255 255 / .55) 0 10%, transparent 31%);
+        color: var(--v-ink);
+        box-shadow: inset 0 0 0 2px var(--v-accent);
+      }
+      .v-page .chip[aria-pressed="true"]:active {
+        background-color: var(--v-accent);
+        background-image: none;
+        color: var(--v-accent-ink);
+        box-shadow: inset 0 0 0 2px var(--v-accent);
+      }
+    }
+  }
 </style>
 </head>
 <body>
