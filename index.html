@@ -764,6 +764,24 @@
     font-style: normal;
     font-weight: 400;
   }
+
+  /* Правки 15.12.2026: заголовки на уровне фото и отступы подсказок */
+  .v-page .space { align-items: start; }
+  .v-page .reviews__head { align-items: start; }
+  .v-page .close__hint { position: relative; top: 60px; }
+  .v-page .map__hint { position: relative; top: 60px; }
+  @media (max-width: 860px) {
+    .v-page .close__hint { position: static; top: auto; margin-top: 60px; }
+  }
+  @media (max-width: 1000px) {
+    .v-page .map__hint { position: static; top: auto; margin-top: 60px; }
+  }
+  @media (min-width: 1200px) {
+    .v-page .map__copy h2 {
+      position: relative;
+      top: clamp(-47px, calc(-22px - (100vw - 1280px) * 0.2907), 0px);
+    }
+  }
 </style>
 </head>
 <body>
