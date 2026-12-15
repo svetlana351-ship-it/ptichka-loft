@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" href="assets/hero-m.webp" media="(max-width: 860px)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/hero.webp" media="(min-width: 861px)" fetchpriority="high">
-<link rel="preload" href="assets/fonts/Smooz-Regular.otf" as="font" type="font/otf" crossorigin>
+<link rel="preload" href="assets/fonts/Bainsley_Bold.otf" as="font" type="font/otf" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
@@ -29,8 +29,15 @@
 </script>
 <style>
   @font-face {
-    font-family: "Smooz";
-    src: url("assets/fonts/Smooz-Regular.otf") format("opentype");
+    font-family: "Bainsley Bold";
+    src: url("assets/fonts/Bainsley_Bold.otf") format("opentype");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Bainsley Italic";
+    src: url("assets/fonts/Bainsley_Italic.otf") format("opentype");
     font-style: normal;
     font-weight: 400;
     font-display: swap;
@@ -41,7 +48,8 @@
     --v-canvas: #f2eee5; --v-surface: #fbf8f1;
     --v-ink: #1b2430; --v-ink-soft: #55606c;          /* 13,5:1 и 5,5:1 на холсте */
     --v-accent: #1f3fbf; --v-accent-ink: #f6f8ff;     /* 7,2:1 на холсте, 7,9:1 текст на кнопке */
-    --v-font-display: "Smooz", "Geologica", "Segoe UI", system-ui, sans-serif;
+    --v-font-display: "Bainsley Bold", "Bainsley", "Geologica", "Segoe UI", system-ui, sans-serif;
+    --v-font-subhead: "Bainsley Italic", "Bainsley Bold", "Geologica", "Segoe UI", system-ui, sans-serif;
     --v-font-text: "Golos Text", "Segoe UI", system-ui, sans-serif;
     font-synthesis: none;
     --v-shadow-color: 34 28 20;
@@ -745,6 +753,16 @@
         box-shadow: inset 0 0 0 2px var(--v-accent);
       }
     }
+  }
+
+  /* подзаголовки внутри текстов – Bainsley Italic */
+  .v-page h3,
+  .v-page .space__facts strong,
+  .v-page .map__facts b,
+  .v-page .prog__terms b {
+    font-family: var(--v-font-subhead);
+    font-style: normal;
+    font-weight: 400;
   }
 </style>
 </head>
