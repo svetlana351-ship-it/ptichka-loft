@@ -18,6 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" href="assets/hero-m.webp" media="(max-width: 860px)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/hero.webp" media="(min-width: 861px)" fetchpriority="high">
+<link rel="preload" href="assets/fonts/Smooz-Regular.otf" as="font" type="font/otf" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
@@ -27,13 +28,22 @@
 {"@context":"https://schema.org","@type":"EntertainmentBusiness","name":"Птичка","description":"Детский лофт: отдельная игровая и банкетный зал, до 50 гостей. Аренда от 1 500 ₽/час, свет, звук, проектор, кухня и уборка включены.","url":".","image":"./assets/og.jpg","telephone":"+7 919 540-59-72","openingHours":"10:00 – 22:00 без выходных","areaServed":"Волгоград","address":{"@type":"PostalAddress","streetAddress":"просп. имени В.И. Ленина, 120А, 2 этаж","addressLocality":"Волгоград","addressCountry":"RU"},"priceRange":"от 1 500 ₽/час"}
 </script>
 <style>
+  @font-face {
+    font-family: "Smooz";
+    src: url("assets/fonts/Smooz-Regular.otf") format("opentype");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+  }
+
   /* ---- тема: шесть цветов, два шрифта (палитра А «Бумага афиши + кобальт») ---- */
   .v-page {
     --v-canvas: #f2eee5; --v-surface: #fbf8f1;
     --v-ink: #1b2430; --v-ink-soft: #55606c;          /* 13,5:1 и 5,5:1 на холсте */
     --v-accent: #1f3fbf; --v-accent-ink: #f6f8ff;     /* 7,2:1 на холсте, 7,9:1 текст на кнопке */
-    --v-font-display: "Geologica", "Segoe UI", system-ui, sans-serif;
+    --v-font-display: "Smooz", "Geologica", "Segoe UI", system-ui, sans-serif;
     --v-font-text: "Golos Text", "Segoe UI", system-ui, sans-serif;
+    font-synthesis: none;
     --v-shadow-color: 34 28 20;
     --v-e1: 0 1px 2px rgb(var(--v-shadow-color) / .07), 0 8px 22px rgb(var(--v-shadow-color) / .09);
     --v-e2: 0 2px 6px rgb(var(--v-shadow-color) / .10), 0 22px 54px rgb(var(--v-shadow-color) / .15);
