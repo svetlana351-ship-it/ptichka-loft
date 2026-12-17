@@ -782,6 +782,11 @@
       top: clamp(-47px, calc(-22px - (100vw - 1280px) * 0.2907), 0px);
     }
   }
+
+  /* «Взрослые за столом» держим одной строкой на всех ширинах десктопа */
+  @media (min-width: 861px) and (max-width: 1279px) {
+    .v-page .hero__copy .v-display { font-size: min(var(--v-t-3xl), 6.35vw); }
+  }
 </style>
 </head>
 <body>
@@ -826,7 +831,7 @@
 
         <div class="hero__copy" data-v-cue="0 0.86 0 0.12">
           <span class="v-label hero__label">Детский лофт · Ленина, 120А</span>
-          <h1 class="v-display v-display--xl" data-v-kinetic="lines">Дети – в игровой, взрослые – за столом</h1>
+          <h1 class="v-display v-display--xl" data-v-kinetic="lines">Дети – в игровой, взрослые за столом</h1>
           <p class="v-lede">Отдельная игровая комната и банкетный зал под одной крышей. До 50 гостей, от&nbsp;1&nbsp;500&nbsp;₽/час, минимум 3 часа.</p>
         </div>
 
